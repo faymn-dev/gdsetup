@@ -6,13 +6,14 @@ const REQUIRED_PLUGINS: Array[String] = [
 ]
 
 func _run() -> void:
-	# sane types
-	ProjectSettings.set("debug/gdscript/warnings/untyped_declaration", 2)
+	ProjectSettings.set("debug/gdscript/warnings/untyped_declaration", 2)		# sane types
 	ProjectSettings.set("debug/gdscript/warnings/unsafe_property_access", 2)
-	ProjectSettings.set("debug/gdscript/warnings/unsafe_method_access", 2)
 	ProjectSettings.set("debug/gdscript/warnings/unsafe_call_argument", 2)
+	ProjectSettings.set("display/window/stretch/mode", "canvas_items") 			# better scaling default
+	ProjectSettings.set("editor/naming/script_name_casing", 2) 					# use snek case everywhere
 	ProjectSettings.save()
-
+	print("saved project settings")
+	
 	var all_plugins := get_all_plugins()
 	for plugin in REQUIRED_PLUGINS:
 		if all_plugins.find(plugin) == -1:
@@ -20,7 +21,7 @@ func _run() -> void:
 			continue
 		elif not EditorInterface.is_plugin_enabled(plugin):
 			EditorInterface.set_plugin_enabled(plugin, true)
-
+			
 func get_all_plugins() -> Array[String]:
 	var dir := DirAccess.open("res://addons/")
 	if not dir:
