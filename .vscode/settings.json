@@ -3,5 +3,5 @@
     "**/*.uid": true,
     "**/*.import": true
   },
-  "godotTools.editorPath.godot4": "c:\\Users\\natmf\\Portable Apps\\Godot\\Godot_v4.6.1-stable_mono_win64.exe"
+  "godotTools.editorPath.godot4": "godot"
 }

@@ -1,9 +1,7 @@
 @tool
 extends EditorScript
 
-const REQUIRED_PLUGINS: Array[String] = [
-	"godot-vim" # called vim-motion in AssetLib though
-]
+const REQUIRED_PLUGINS: Array[String] = []
 
 func _run() -> void:
 	ProjectSettings.set("debug/gdscript/warnings/untyped_declaration", 2)		# sane types
